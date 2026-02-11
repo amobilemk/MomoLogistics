@@ -10,9 +10,19 @@
 body{
   margin:0;
   font-family:Arial,Helvetica,sans-serif;
-  background:linear-gradient(180deg,#0a3d91,#0b5ed7);
   color:#fff;
   overflow-x:hidden;
+
+  /* POLISH PATTERN BACKGROUND */
+  background:
+    repeating-linear-gradient(
+      135deg,
+      rgba(255,255,255,.05),
+      rgba(255,255,255,.05) 12px,
+      transparent 12px,
+      transparent 24px
+    ),
+    linear-gradient(180deg,#0a3d91,#0b5ed7);
 }
 
 /* HEADER */
@@ -28,6 +38,16 @@ header{
   letter-spacing:1px;
 }
 .logo span{color:#ffcc00}
+
+.lang button{
+  margin-left:6px;
+  padding:6px 10px;
+  border:none;
+  border-radius:6px;
+  font-weight:700;
+  cursor:pointer;
+}
+.lang button:hover{opacity:.85}
 
 /* HERO */
 .hero{
@@ -70,14 +90,21 @@ header{
   font-weight:700;
   cursor:pointer;
 }
-.track-box button:hover{opacity:.9}
 
 /* ROAD */
 .road{
   position:relative;
   height:160px;
   margin-top:60px;
-  background:#1c1c1c;
+  background:
+    repeating-linear-gradient(
+      45deg,
+      rgba(255,255,255,.05),
+      rgba(255,255,255,.05) 10px,
+      transparent 10px,
+      transparent 20px
+    ),
+    #1c1c1c;
   overflow:hidden;
 }
 .road:before{
@@ -109,7 +136,6 @@ header{
   animation-duration:18s;
   font-size:60px;
 }
-
 @keyframes drive{
   from{left:-120px}
   to{left:110%}
@@ -124,7 +150,15 @@ header{
   margin:70px 20px;
 }
 .feature{
-  background:rgba(255,255,255,.12);
+  background:
+    repeating-linear-gradient(
+      135deg,
+      rgba(255,255,255,.12),
+      rgba(255,255,255,.12) 8px,
+      transparent 8px,
+      transparent 16px
+    ),
+    rgba(0,0,0,.25);
   padding:20px 26px;
   border-radius:18px;
   font-weight:700;
@@ -136,7 +170,6 @@ footer{
   text-align:center;
   padding:25px;
   background:#082c66;
-  opacity:.95;
 }
 </style>
 </head>
@@ -145,16 +178,19 @@ footer{
 
 <header>
   <div class="logo">Momo <span>Logistics</span></div>
-  <div>🇺🇸 USA Trucking</div>
+  <div class="lang">
+    <button onclick="setLang('en')">EN</button>
+    <button onclick="setLang('pl')">PL</button>
+  </div>
 </header>
 
 <section class="hero">
-  <h1>Track Your Shipment</h1>
-  <p>Fast • Reliable • Nationwide USA Transport</p>
+  <h1 data-lang="title"></h1>
+  <p data-lang="subtitle"></p>
 
   <div class="track-box">
-    <input type="text" placeholder="Enter Tracking Number">
-    <button>Track</button>
+    <input type="text" data-lang-placeholder="track_ph">
+    <button data-lang="track_btn"></button>
   </div>
 </section>
 
@@ -164,15 +200,51 @@ footer{
 </div>
 
 <section class="features">
-  <div class="feature">🚚 Long Haul Transport</div>
-  <div class="feature">📦 Real-Time Tracking</div>
-  <div class="feature">⚡ Fast Delivery</div>
-  <div class="feature">🛣️ All 50 States</div>
+  <div class="feature" data-lang="f1"></div>
+  <div class="feature" data-lang="f2"></div>
+  <div class="feature" data-lang="f3"></div>
+  <div class="feature" data-lang="f4"></div>
 </section>
 
-<footer>
-  © 2026 Momo Logistics • Trusted American Trucking
-</footer>
+<footer data-lang="footer"></footer>
+
+<script>
+const t={
+ en:{
+  title:"Track Your Shipment",
+  subtitle:"Fast • Reliable • Nationwide USA Transport",
+  track_ph:"Enter Tracking Number",
+  track_btn:"Track",
+  f1:"🚚 Long Haul Transport",
+  f2:"📦 Real-Time Tracking",
+  f3:"⚡ Fast Delivery",
+  f4:"🛣️ All 50 States",
+  footer:"© 2026 Momo Logistics • Trusted American Trucking"
+ },
+ pl:{
+  title:"Śledź swoją przesyłkę",
+  subtitle:"Szybki • Niezawodny • Transport na terenie USA",
+  track_ph:"Wpisz numer przesyłki",
+  track_btn:"Śledź",
+  f1:"🚚 Transport długodystansowy",
+  f2:"📦 Śledzenie w czasie rzeczywistym",
+  f3:"⚡ Szybka dostawa",
+  f4:"🛣️ Wszystkie 50 stanów",
+  footer:"© 2026 Momo Logistics • Zaufany transport w USA"
+ }
+};
+
+function setLang(l){
+ localStorage.setItem("lang",l);
+ document.querySelectorAll("[data-lang]").forEach(e=>{
+  e.innerText=t[l][e.dataset.lang];
+ });
+ document.querySelectorAll("[data-lang-placeholder]").forEach(e=>{
+  e.placeholder=t[l][e.dataset.langPlaceholder];
+ });
+}
+setLang(localStorage.getItem("lang")||"en");
+</script>
 
 </body>
 </html>
