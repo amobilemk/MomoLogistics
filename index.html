@@ -13,7 +13,6 @@ body{
   color:#fff;
   overflow-x:hidden;
 
-  /* POLISH PATTERN BACKGROUND */
   background:
     repeating-linear-gradient(
       135deg,
@@ -23,6 +22,51 @@ body{
       transparent 24px
     ),
     linear-gradient(180deg,#0a3d91,#0b5ed7);
+}
+
+/* === WOJTEK BACKGROUND MAGIC === */
+.wojtek-bg{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  overflow:hidden;
+}
+.wojtek{
+  position:absolute;
+  font-size:120px;
+  font-weight:900;
+  font-family:"Comic Sans MS","Trebuchet MS",cursive;
+  color:rgba(255,255,255,0.08);
+  text-shadow:
+    0 0 10px rgba(255,255,255,.15),
+    0 0 30px rgba(255,255,255,.08);
+  animation:float 14s ease-in-out infinite;
+  transform:rotate(-8deg);
+}
+.wojtek:nth-child(2){
+  font-size:90px;
+  top:60%;
+  left:10%;
+  animation-duration:18s;
+}
+.wojtek:nth-child(3){
+  font-size:140px;
+  top:30%;
+  left:55%;
+  animation-duration:22s;
+}
+
+@keyframes float{
+  0%{transform:translateY(0) rotate(-8deg)}
+  50%{transform:translateY(-30px) rotate(6deg)}
+  100%{transform:translateY(0) rotate(-8deg)}
+}
+
+/* CONTENT ABOVE BACKGROUND */
+header,section,footer,.road{
+  position:relative;
+  z-index:2;
 }
 
 /* HEADER */
@@ -35,40 +79,32 @@ header{
 .logo{
   font-size:32px;
   font-weight:900;
-  letter-spacing:1px;
 }
 .logo span{color:#ffcc00}
-
 .lang button{
   margin-left:6px;
   padding:6px 10px;
   border:none;
   border-radius:6px;
   font-weight:700;
-  cursor:pointer;
 }
-.lang button:hover{opacity:.85}
 
 /* HERO */
 .hero{
   padding:80px 20px;
   text-align:center;
-  position:relative;
 }
 .hero h1{
   font-size:46px;
   font-weight:900;
 }
-.hero p{
-  opacity:.9;
-  margin-top:10px;
-}
+.hero p{opacity:.9}
 
 /* TRACKING */
 .track-box{
   margin:40px auto 0;
   max-width:420px;
-  background:#ffffff;
+  background:#fff;
   padding:20px;
   border-radius:14px;
   display:flex;
@@ -77,9 +113,8 @@ header{
 .track-box input{
   flex:1;
   padding:14px;
-  border-radius:8px;
   border:none;
-  font-size:16px;
+  border-radius:8px;
 }
 .track-box button{
   background:#0a3d91;
@@ -88,12 +123,10 @@ header{
   padding:14px 18px;
   border-radius:8px;
   font-weight:700;
-  cursor:pointer;
 }
 
 /* ROAD */
 .road{
-  position:relative;
   height:160px;
   margin-top:60px;
   background:
@@ -105,6 +138,7 @@ header{
       transparent 20px
     ),
     #1c1c1c;
+  position:relative;
   overflow:hidden;
 }
 .road:before{
@@ -121,7 +155,6 @@ header{
     transparent 30px,
     transparent 60px
   );
-  transform:translateY(-50%);
 }
 
 /* TRUCKS */
@@ -133,8 +166,8 @@ header{
 }
 .truck.second{
   bottom:70px;
-  animation-duration:18s;
   font-size:60px;
+  animation-duration:18s;
 }
 @keyframes drive{
   from{left:-120px}
@@ -162,7 +195,6 @@ header{
   padding:20px 26px;
   border-radius:18px;
   font-weight:700;
-  backdrop-filter:blur(6px);
 }
 
 /* FOOTER */
@@ -176,21 +208,28 @@ footer{
 
 <body>
 
+<!-- WOJTEK MAGIC -->
+<div class="wojtek-bg">
+  <div class="wojtek" style="top:10%;left:5%;">WOJTEK</div>
+  <div class="wojtek">WOJTEK</div>
+  <div class="wojtek">WOJTEK</div>
+</div>
+
 <header>
   <div class="logo">Momo <span>Logistics</span></div>
   <div class="lang">
-    <button onclick="setLang('en')">EN</button>
-    <button onclick="setLang('pl')">PL</button>
+    <button>EN</button>
+    <button>PL</button>
   </div>
 </header>
 
 <section class="hero">
-  <h1 data-lang="title"></h1>
-  <p data-lang="subtitle"></p>
+  <h1>Track Your Shipment</h1>
+  <p>Fast • Reliable • Nationwide USA Transport</p>
 
   <div class="track-box">
-    <input type="text" data-lang-placeholder="track_ph">
-    <button data-lang="track_btn"></button>
+    <input placeholder="Enter Tracking Number">
+    <button>Track</button>
   </div>
 </section>
 
@@ -200,51 +239,13 @@ footer{
 </div>
 
 <section class="features">
-  <div class="feature" data-lang="f1"></div>
-  <div class="feature" data-lang="f2"></div>
-  <div class="feature" data-lang="f3"></div>
-  <div class="feature" data-lang="f4"></div>
+  <div class="feature">🚚 Long Haul Transport</div>
+  <div class="feature">📦 Real-Time Tracking</div>
+  <div class="feature">⚡ Fast Delivery</div>
+  <div class="feature">🛣️ All 50 States</div>
 </section>
 
-<footer data-lang="footer"></footer>
-
-<script>
-const t={
- en:{
-  title:"Track Your Shipment",
-  subtitle:"Fast • Reliable • Nationwide USA Transport",
-  track_ph:"Enter Tracking Number",
-  track_btn:"Track",
-  f1:"🚚 Long Haul Transport",
-  f2:"📦 Real-Time Tracking",
-  f3:"⚡ Fast Delivery",
-  f4:"🛣️ All 50 States",
-  footer:"© 2026 Momo Logistics • Trusted American Trucking"
- },
- pl:{
-  title:"Śledź swoją przesyłkę",
-  subtitle:"Szybki • Niezawodny • Transport na terenie USA",
-  track_ph:"Wpisz numer przesyłki",
-  track_btn:"Śledź",
-  f1:"🚚 Transport długodystansowy",
-  f2:"📦 Śledzenie w czasie rzeczywistym",
-  f3:"⚡ Szybka dostawa",
-  f4:"🛣️ Wszystkie 50 stanów",
-  footer:"© 2026 Momo Logistics • Zaufany transport w USA"
- }
-};
-
-function setLang(l){
- localStorage.setItem("lang",l);
- document.querySelectorAll("[data-lang]").forEach(e=>{
-  e.innerText=t[l][e.dataset.lang];
- });
- document.querySelectorAll("[data-lang-placeholder]").forEach(e=>{
-  e.placeholder=t[l][e.dataset.langPlaceholder];
- });
-}
-setLang(localStorage.getItem("lang")||"en");
-</script>
+<footer>© 2026 Momo Logistics</footer>
 
 </body>
 </html>
