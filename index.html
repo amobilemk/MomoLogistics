@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Momo Logistics</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:linear-gradient(180deg,#0a3d91,#0b5ed7);
+  color:#fff;
+  overflow-x:hidden;
+}
+
+/* HEADER */
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 30px;
+}
+.logo{
+  font-size:32px;
+  font-weight:900;
+  letter-spacing:1px;
+}
+.logo span{color:#ffcc00}
+
+/* HERO */
+.hero{
+  padding:80px 20px;
+  text-align:center;
+  position:relative;
+}
+.hero h1{
+  font-size:46px;
+  font-weight:900;
+}
+.hero p{
+  opacity:.9;
+  margin-top:10px;
+}
+
+/* TRACKING */
+.track-box{
+  margin:40px auto 0;
+  max-width:420px;
+  background:#ffffff;
+  padding:20px;
+  border-radius:14px;
+  display:flex;
+  gap:10px;
+}
+.track-box input{
+  flex:1;
+  padding:14px;
+  border-radius:8px;
+  border:none;
+  font-size:16px;
+}
+.track-box button{
+  background:#0a3d91;
+  color:#fff;
+  border:none;
+  padding:14px 18px;
+  border-radius:8px;
+  font-weight:700;
+  cursor:pointer;
+}
+.track-box button:hover{opacity:.9}
+
+/* ROAD */
+.road{
+  position:relative;
+  height:160px;
+  margin-top:60px;
+  background:#1c1c1c;
+  overflow:hidden;
+}
+.road:before{
+  content:"";
+  position:absolute;
+  top:50%;
+  left:0;
+  right:0;
+  height:6px;
+  background:repeating-linear-gradient(
+    to right,
+    #fff,
+    #fff 30px,
+    transparent 30px,
+    transparent 60px
+  );
+  transform:translateY(-50%);
+}
+
+/* TRUCKS */
+.truck{
+  position:absolute;
+  bottom:30px;
+  font-size:70px;
+  animation:drive 12s linear infinite;
+}
+.truck.second{
+  bottom:70px;
+  animation-duration:18s;
+  font-size:60px;
+}
+
+@keyframes drive{
+  from{left:-120px}
+  to{left:110%}
+}
+
+/* FEATURES */
+.features{
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  flex-wrap:wrap;
+  margin:70px 20px;
+}
+.feature{
+  background:rgba(255,255,255,.12);
+  padding:20px 26px;
+  border-radius:18px;
+  font-weight:700;
+  backdrop-filter:blur(6px);
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:25px;
+  background:#082c66;
+  opacity:.95;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Momo <span>Logistics</span></div>
+  <div>🇺🇸 USA Trucking</div>
+</header>
+
+<section class="hero">
+  <h1>Track Your Shipment</h1>
+  <p>Fast • Reliable • Nationwide USA Transport</p>
+
+  <div class="track-box">
+    <input type="text" placeholder="Enter Tracking Number">
+    <button>Track</button>
+  </div>
+</section>
+
+<div class="road">
+  <div class="truck">🚚</div>
+  <div class="truck second">🚛</div>
+</div>
+
+<section class="features">
+  <div class="feature">🚚 Long Haul Transport</div>
+  <div class="feature">📦 Real-Time Tracking</div>
+  <div class="feature">⚡ Fast Delivery</div>
+  <div class="feature">🛣️ All 50 States</div>
+</section>
+
+<footer>
+  © 2026 Momo Logistics • Trusted American Trucking
+</footer>
+
+</body>
+</html>
